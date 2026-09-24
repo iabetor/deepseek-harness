@@ -27,7 +27,9 @@ async function harness() {
   contexts.push(ctx)
   await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
-  await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false })
+  // Both harness-owned built-ins are off so these cases name only the sections
+  // they register; the admission rules under test are independent of them.
+  await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, includeOperatingGuidance: false })
   const session = await createSession(ctx, SessionId('sections'))
   session.append('turn/start', { turn: 1 })
   session.append('step/start', { turn: 1, step: 1 })

@@ -38,6 +38,7 @@ kind: "package-reference"
 - name: '@deepseek-ai/dsh-system-prompt'
   config:
     includeHarnessIdentity: true
+    includeOperatingGuidance: true
     includeRuntimeContext: true
     personaPrefix: 'You are the deployment assistant.'
     toolOrder: ['<unlisted-tools>']
@@ -46,7 +47,8 @@ kind: "package-reference"
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `includeHarnessIdentity` | `true` | 是否包含顺序为 −1000 的第一方固定开场白 `You are an AI agent powered by DeepSeek Harness.`。仅当兼容性部署拥有完整系统提示词时设为 false。 |
-| `includeRuntimeContext` | `true` | 是否在组装中包含可选的有序动态 runtime 上下文 |
+| `includeOperatingGuidance` | `true` | 是否包含顺序为 −900 的 `harness:operating-guidance` 中由 harness 自有的执行纪律。仅当兼容性部署拥有逐字节固定的系统提示词时设为 false。 |
+| `includeRuntimeContext` | `true` | 是否在组装中包含有序动态 runtime 上下文 |
 | `personaPrefix` | `''` | 全局 persona 前缀模板，顺序为 `0`，位于第一方指导之前 |
 | `personaSuffix` | `''` | 全局 `deployment:persona-suffix` 模板，顺序为 `10200`，位于第一方指导之后 |
 | `toolOrder` | — | 显式面向模型工具顺序，含一个 `'<unlisted-tools>'` 其余项标记 |
@@ -168,7 +170,7 @@ ctx.systemPrompt.variable('response_language', () => 'English')
 
 #### 模型看到什么
 
-首次接受的组装会在用户消息之前提交初始 `system/message`，即使所有段都为空。非空段提供其文本；空头节点保留在日志和表层中，但不产生模型请求消息。被拒绝的组装或提交前取消都不会写入系统头节点。后续准入追加文本或顺序变化的段，可在新文本前附上 `replacement` 通知。省略通知时会指出被替换的段；空通知省略此前缀。显式空文本更新使用其替换通知；未提供时使用默认撤回通知。只有所有可见注册均已释放，且此前已向该 Session 提交过来源时，才会发送退役通知，随后移出已提交投影。压缩后的下一次请求被接受时，组装重新求值活跃来源，在头节点提交当前指令，包括上次普通准入后的变更。运行时上下文仍是独立的带来源用户角色快照。
+首次接受的组装会在用户消息之前提交初始 `system/message`，即使所有段都为空。非空段提供其文本；空头节点保留在日志和表层中，但不产生模型请求消息。被拒绝的组装或提交前取消都不会写入系统头节点。后续准入追加文本或顺序变化的段，可在新文本前附上 `replacement` 通知。省略通知时会指出被替换的段；空通知省略此前缀。显式空文本更新使用其替换通知；未提供时使用默认撤回通知。只有所有可见注册均已释放，且此前已向该 Session 提交过来源时，才会发送退役通知，随后移出已提交投影。压缩后的下一次请求被接受时，组装重新求值活跃来源，在头节点提交当前指令，包括上次普通准入后的变更。运行时上下文仍是独立的带来源用户角色快照。 第一方段落依次渲染 harness 身份、`harness:operating-guidance`（`−900`）中由 harness 自有的执行纪律、部署 persona 前缀（含模型名称介绍）、可复用指令（包括生成的工具 SDK 和结构化输出指导），最后是携带环境信息的后缀：harness 源码（`10000`）、Web 表层（`10100`）和部署 persona 后缀（`10200`）。外部段落的顺序与组装监听器仍决定其最终结果。`includeHarnessIdentity: false` 仅省略这个固定开场白，`includeOperatingGuidance: false` 仅省略该纪律。空段会消失；带作用域的段与变量可以为一个 agent 遮蔽全局项。`system-prompt/assemble` waterfall 决定交付的提示词，除非一个有效段声明自身为 complete——此时该确切段会成为完整的系统提示词，而 waterfall 得到的上下文与变量保持不变。工具声明仍由提供方持有。渲染后的提示词作为派生历史中的 system 角色消息——surface 第 0 号节点，或历史内更新之后最新的系统节点——到达模型；循环请求与 `request/header` 均不含单独的 `system` 字段。完整渲染结果为空时，循环通过有日志记录的空内容替换清除所有生效的系统节点，模型历史不再保留任何旧提示词。有序动态上下文与段分离，只在存在时才会成为带来源的 user 角色快照；`includeRuntimeContext: false` 或带作用域的抑制器会移除可选贡献；必需的操作上下文仍然保留。
 
 ##### harness 身份
 

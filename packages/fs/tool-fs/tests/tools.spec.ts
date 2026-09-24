@@ -259,11 +259,11 @@ describe('registration', () => {
     expect(ctx.tools.getAll()).toHaveLength(4)
     const sectionNames = (a: { sections: { name: string; retire?: boolean }[] }) => a.sections
       .filter(s => !s.retire).map(s => s.name).sort()
-    expect(sectionNames(await ctx.systemPrompt.assemble())).toEqual(['deployment:persona-prefix', 'deployment:persona-suffix', 'harness:identity', 'tool:apply_patch', 'tool:edit', 'tool:read', 'tool:write'])
+    expect(sectionNames(await ctx.systemPrompt.assemble())).toEqual(['deployment:persona-prefix', 'deployment:persona-suffix', 'harness:identity', 'harness:operating-guidance', 'tool:apply_patch', 'tool:edit', 'tool:read', 'tool:write'])
     await fiber.dispose()
     expect(ctx.tools.getAll()).toHaveLength(0)
     // Only the system-prompt plugin's own built-in sections remain.
-    expect(sectionNames(await ctx.systemPrompt.assemble())).toEqual(['deployment:persona-prefix', 'deployment:persona-suffix', 'harness:identity'])
+    expect(sectionNames(await ctx.systemPrompt.assemble())).toEqual(['deployment:persona-prefix', 'deployment:persona-suffix', 'harness:identity', 'harness:operating-guidance'])
   })
 })
 
@@ -1275,9 +1275,12 @@ describe('filesystem guidance registered with its tools', () => {
   })
 })
 
-/** Preserve the default persona and exact section separators in the oracle. */
+/** The harness-owned execution discipline every assembly renders after the identity. */
+const OPERATING_GUIDANCE = "A command that already failed for an environmental reason \u2014 a missing dependency, browser, or credential \u2014 fails the same way again. Do not rerun it to confirm the failure: report the limitation instead, or state what changed before retrying. When a command's duration is unknown or long, run it in the background so independent work continues while it runs. Capture a long command's output in a file before filtering it, so that asking a second question about the output never costs a second run. Issue independent tool calls in one step instead of one per step: calls whose results do not depend on each other cost their full latency again when serialized, and reading or searching several things at once answers in a single round trip."
+
+/** Preserve the default opener, guidance, and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by DeepSeek Harness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by DeepSeek Harness.', OPERATING_GUIDANCE, ...sections].join('\n\n')
 }
 
 /** Schema assembly only: these cases never execute user code. */

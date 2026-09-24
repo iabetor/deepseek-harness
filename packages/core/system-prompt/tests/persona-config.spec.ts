@@ -13,7 +13,7 @@ async function boot(config: { personaPrefix?: string; personaSuffix?: string }) 
   onTestFinished(() => ctx.fiber.dispose())
   await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
-  const live = await liveConfig(ctx, SystemPrompt, { includeHarnessIdentity: false, ...config })
+  const live = await liveConfig(ctx, SystemPrompt, { includeHarnessIdentity: false, includeOperatingGuidance: false, ...config })
   return { ctx, live }
 }
 

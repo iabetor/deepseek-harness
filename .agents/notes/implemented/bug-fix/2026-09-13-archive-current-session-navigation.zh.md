@@ -32,4 +32,4 @@ Status: implemented
 
 归档与删除现在落到同一舞台，且归档路径覆盖了四种目的地情形：仍有同级 Session、可复用 blank、新建 Session，以及完全没有目的地。两条必须持续成立的性质已被测试钉住——归档非当前 Session 永不移动舞台，以及最后一个 Workspace 的归档恰好清空一次。`navigateAfterRemoval` 的返回值正是让每条路径清空次数保持为一的机制；未来第三个调用方必须自行决定其空舞台策略，而不是继承它刚好复制的那一个。
 
-归档笔记中的行为被本决策取代，而归档集合本身仍以 [会话历史笔记](../../implemented/architecture/2026-08-18-session-history-and-event-transport.zh.md) 为当前依据。反转记录在此，因为旧笔记已冻结；它不会被编辑。
+归档笔记中的行为被本决策取代，而归档集合本身仍以 [会话历史笔记](../../archived/architecture/2026-08-18-session-history-and-event-transport.md) 为当前依据。反转记录在此，因为旧笔记已冻结；它不会被编辑。

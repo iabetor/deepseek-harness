@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-09-16-preview-follows-agent-writes.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-16-preview-follows-agent-writes.md
+/agent-note-preview-follows-agent-writes:
+  en: e3058938c398c73c
+  zh: 58051f52583fad6e
+/agent-note-preview-follows-agent-writes/problem:
+  en: cb3515a35724e3b6
+  zh: 17d415e48f24790a
+/agent-note-preview-follows-agent-writes/decision:
+  en: ff6205728956bfb3
+  zh: 013f99f8cd40ef5c
+/agent-note-preview-follows-agent-writes/alternatives-considered:
+  en: 416a52c2986a7e59
+  zh: 51d135f5e530ff19
+/agent-note-preview-follows-agent-writes/consequences:
+  en: 665c4d61d1306a92
+  zh: feca538fe0909f4a
+/agent-note-preview-follows-agent-writes/related:
+  en: 817817a5a15b67cc
+  zh: 5d572f55658f6c89
