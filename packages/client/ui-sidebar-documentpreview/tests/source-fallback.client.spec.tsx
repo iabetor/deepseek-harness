@@ -58,7 +58,7 @@ it('renders the default Code body when the editor fails', async () => {
       {renderSlot(SLOT, {
         resourceAddress: sessionFileAddress(sessionId, 'source.ts'),
         content: { kind: 'text', text, pages: [{ offset: 1, text, lines: 1 }], eof: true },
-        wrap: false, scrollportRef: vi.fn(), addResource: vi.fn(), setResources: vi.fn(),
+        wrap: false, scrollportRef: vi.fn(), addResource: vi.fn(), setResources: vi.fn(), reload: vi.fn(),
       }, { entryKey: CODE_ID, hookContext: vi.fn() })}
     </SessionProvider>
   ))
